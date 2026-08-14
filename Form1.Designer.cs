@@ -45,9 +45,16 @@
             label1 = new Label();
             menuStrip1 = new MenuStrip();
             partidoToolStripMenuItem = new ToolStripMenuItem();
+            mnuNuevoPartido = new ToolStripMenuItem();
+            mnuIniciar = new ToolStripMenuItem();
+            mnuFinalizar = new ToolStripMenuItem();
             equiposToolStripMenuItem = new ToolStripMenuItem();
+            mnuEquipoLocal = new ToolStripMenuItem();
+            mnuEquipoVisitante = new ToolStripMenuItem();
             herramientasToolStripMenuItem = new ToolStripMenuItem();
+            mnuGuardar = new ToolStripMenuItem();
             ayudaToolStripMenuItem = new ToolStripMenuItem();
+            mnuAcercaDe = new ToolStripMenuItem();
             toolStrip1 = new ToolStrip();
             tlsIniciar = new ToolStripButton();
             tlsNuevo = new ToolStripButton();
@@ -227,33 +234,85 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { partidoToolStripMenuItem, equiposToolStripMenuItem, herramientasToolStripMenuItem, ayudaToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1272, 33);
+            menuStrip1.Size = new Size(1242, 33);
             menuStrip1.TabIndex = 1;
             menuStrip1.Text = "menuStrip1";
             // 
             // partidoToolStripMenuItem
             // 
+            partidoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { mnuNuevoPartido, mnuIniciar, mnuFinalizar });
             partidoToolStripMenuItem.Name = "partidoToolStripMenuItem";
             partidoToolStripMenuItem.Size = new Size(84, 29);
             partidoToolStripMenuItem.Text = "Partido";
             // 
+            // mnuNuevoPartido
+            // 
+            mnuNuevoPartido.Name = "mnuNuevoPartido";
+            mnuNuevoPartido.Size = new Size(227, 34);
+            mnuNuevoPartido.Text = "Nuevo Partido";
+            mnuNuevoPartido.Click += mnuNuevoPartido_Click;
+            // 
+            // mnuIniciar
+            // 
+            mnuIniciar.Name = "mnuIniciar";
+            mnuIniciar.Size = new Size(227, 34);
+            mnuIniciar.Text = "Iniciar";
+            mnuIniciar.Click += mnuIniciar_Click;
+            // 
+            // mnuFinalizar
+            // 
+            mnuFinalizar.Name = "mnuFinalizar";
+            mnuFinalizar.Size = new Size(227, 34);
+            mnuFinalizar.Text = "Finalizar";
+            mnuFinalizar.Click += mnuFinalizar_Click;
+            // 
             // equiposToolStripMenuItem
             // 
+            equiposToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { mnuEquipoLocal, mnuEquipoVisitante });
             equiposToolStripMenuItem.Name = "equiposToolStripMenuItem";
             equiposToolStripMenuItem.Size = new Size(92, 29);
             equiposToolStripMenuItem.Text = "Equipos";
             // 
+            // mnuEquipoLocal
+            // 
+            mnuEquipoLocal.Name = "mnuEquipoLocal";
+            mnuEquipoLocal.Size = new Size(242, 34);
+            mnuEquipoLocal.Text = "Equipo Local";
+            // 
+            // mnuEquipoVisitante
+            // 
+            mnuEquipoVisitante.Name = "mnuEquipoVisitante";
+            mnuEquipoVisitante.Size = new Size(242, 34);
+            mnuEquipoVisitante.Text = "Equipo Visitante";
+            // 
             // herramientasToolStripMenuItem
             // 
+            herramientasToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { mnuGuardar });
             herramientasToolStripMenuItem.Name = "herramientasToolStripMenuItem";
             herramientasToolStripMenuItem.Size = new Size(133, 29);
             herramientasToolStripMenuItem.Text = "Herramientas";
             // 
+            // mnuGuardar
+            // 
+            mnuGuardar.Name = "mnuGuardar";
+            mnuGuardar.Size = new Size(177, 34);
+            mnuGuardar.Text = "Guardar";
+            mnuGuardar.Click += mnuGuardar_Click;
+            // 
             // ayudaToolStripMenuItem
             // 
+            ayudaToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { mnuAcercaDe });
             ayudaToolStripMenuItem.Name = "ayudaToolStripMenuItem";
             ayudaToolStripMenuItem.Size = new Size(79, 29);
             ayudaToolStripMenuItem.Text = "Ayuda";
+            ayudaToolStripMenuItem.Click += ayudaToolStripMenuItem_Click;
+            // 
+            // mnuAcercaDe
+            // 
+            mnuAcercaDe.Name = "mnuAcercaDe";
+            mnuAcercaDe.Size = new Size(270, 34);
+            mnuAcercaDe.Text = "Acerca De";
+            mnuAcercaDe.Click += mnuAcercaDe_Click;
             // 
             // toolStrip1
             // 
@@ -261,7 +320,7 @@
             toolStrip1.Items.AddRange(new ToolStripItem[] { tlsIniciar, tlsNuevo, tlsGolLocal, tlsGolVisitante, tlsGuardar, tlsFinalizar, tlsSalir });
             toolStrip1.Location = new Point(0, 33);
             toolStrip1.Name = "toolStrip1";
-            toolStrip1.Size = new Size(1272, 58);
+            toolStrip1.Size = new Size(1242, 58);
             toolStrip1.TabIndex = 2;
             toolStrip1.Text = "toolStrip1";
             // 
@@ -564,7 +623,7 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1272, 594);
+            ClientSize = new Size(1242, 594);
             Controls.Add(toolStripContainer1);
             Controls.Add(lblEstado);
             Controls.Add(label16);
@@ -583,6 +642,7 @@
             Name = "Form1";
             Text = "Form1";
             WindowState = FormWindowState.Maximized;
+            Load += Form1_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             groupBox3.ResumeLayout(false);
@@ -662,5 +722,12 @@
         private Label lblEstado;
         private ToolStripContainer toolStripContainer1;
         private ToolStripButton tlsIniciar;
+        private ToolStripMenuItem mnuNuevoPartido;
+        private ToolStripMenuItem mnuIniciar;
+        private ToolStripMenuItem mnuFinalizar;
+        private ToolStripMenuItem mnuEquipoLocal;
+        private ToolStripMenuItem mnuEquipoVisitante;
+        private ToolStripMenuItem mnuGuardar;
+        private ToolStripMenuItem mnuAcercaDe;
     }
 }

@@ -72,6 +72,7 @@ namespace Sistema_Gestion_Marcador_de_Futbol
         {
             Minutos++;
             txtMinuto.Text = txtMinuto.ToString();
+            txtMinuto.Text = Minutos.ToString();
         }
 
         private void tlsNuevo_Click(object sender, EventArgs e)
@@ -156,14 +157,14 @@ namespace Sistema_Gestion_Marcador_de_Futbol
 
         private void tlsFinalizar_Click(object sender, EventArgs e)
         {
-          
+
             timer1.Stop();
-            
+
             PartidoEnCurso = false;
 
-           
+
             lblEstado.Text = "PARTIDO FINALIZADO";
-            lblUltimoEvento.Text = $"Fin del partido en el minuto {txtMinuto}'";
+            lblUltimoEvento.Text = $"Fin del partido en el minuto {txtMinuto.Text}'";
             lblPartido.Text = $"Partido Finalizado";
             lblPartido.BackColor = Color.Red;
 
@@ -174,11 +175,11 @@ namespace Sistema_Gestion_Marcador_de_Futbol
                 $"El partido ha finalizado.\n\n" +
                 $"Resultado Final:\n" +
                 $"{local} {GolesLocales} - {GolesVisitante} {visitante}\n\n" +
-                $"Tiempo jugado: {txtMinuto} minutos.",
+                $"Tiempo jugado: {txtMinuto.Text} minutos.",
                 "Partido Finalizado",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information
-                
+
             );
         }
 
@@ -206,11 +207,102 @@ namespace Sistema_Gestion_Marcador_de_Futbol
 
                 System.IO.File.WriteAllText(saveFileDialog1.FileName, reporte);
                 MessageBox.Show("¡Partido guardado con éxito!", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
-           
+
+            }
+        }
+
+        private void lblMinutos_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void mnuNuevoPartido_Click(object sender, EventArgs e)
+        {
+            GolesLocales = 0;
+            GolesVisitante = 0;
+            TotalEventos = 0;
+            txtMinuto.Clear();
+            txtEstadio.Clear();
+            txtEquipoVisitante.Clear();
+            txtEquipoLocal.Clear();
+            txtArbitro.Clear();
+            lblUltimoEvento.Text = "Reinicio del partido";
+            lblGolVisitante.Text = "0";
+            lblGolesLocal.Text = "0";
+            lblEventos.Text = "0";
+            lblPartido.Text = "PARTIDO REINICIADO";
+            lblPartido.BackColor = Color.Red;
+        }
+
+        private void mnuIniciar_Click(object sender, EventArgs e)
+        {
+            lblPartido.Text = "PARTIDO EN CURSO";
+            lblPartido.BackColor = Color.LightGreen;
+        }
+
+        private void mnuFinalizar_Click(object sender, EventArgs e)
+        {
+            timer1.Stop();
+
+            PartidoEnCurso = false;
 
 
+            lblEstado.Text = "PARTIDO FINALIZADO";
+            lblUltimoEvento.Text = $"Fin del partido en el minuto {txtMinuto.Text}'";
+            lblPartido.Text = $"Partido Finalizado";
+            lblPartido.BackColor = Color.Red;
 
-            } 
+            string local = string.IsNullOrWhiteSpace(txtEquipoLocal.Text) ? "Local" : txtEquipoLocal.Text;
+            string visitante = string.IsNullOrWhiteSpace(txtEquipoVisitante.Text) ? "Visitante" : txtEquipoVisitante.Text;
+
+            MessageBox.Show(
+                $"El partido ha finalizado.\n\n" +
+                $"Resultado Final:\n" +
+                $"{local} {GolesLocales} - {GolesVisitante} {visitante}\n\n" +
+                $"Tiempo jugado: {txtMinuto.Text} minutos.",
+                "Partido Finalizado",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+
+            );
+        }
+
+        private void mnuGuardar_Click(object sender, EventArgs e)
+        {
+            saveFileDialog1.Filter = "Archivo de texto (.txt)|.txt";
+            saveFileDialog1.Title = "Guardar Resumen del Partido";
+
+            if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+            {
+                string reporte = $@"=== RESUMEN DEL PARTIDO ===
+                 Equipo Local: {txtEquipoLocal.Text} ({GolesLocales})
+                 Equipo Visitante: {txtEquipoVisitante.Text} ({GolesVisitante})
+                 Árbitro: {txtArbitro.Text}
+                 Estadio: {txtEstadio.Text}
+                 Minutos jugados: {txtMinuto.Text}
+                 Total de eventos: {TotalEventos}";
+
+                System.IO.File.WriteAllText(saveFileDialog1.FileName, reporte);
+                MessageBox.Show("¡Partido guardado con éxito!", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            }
+        }
+
+        private void mnuAcercaDe_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("¡Sistema gestion de marcador partido!. \n" +
+                 "(Desarrollado por: Gerald)", "Version 1.0", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+        }
+
+        private void ayudaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
